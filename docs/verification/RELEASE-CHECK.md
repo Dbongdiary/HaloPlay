@@ -13,3 +13,5 @@ Verified on 14 November 2026.
 - The install helper passed checksum verification in dry-run mode; its 14 synthetic tests passed.
 
 The test phone reports Samsung SM-A235F (Android 14); the owner originally described it as an A20. Evidence does not establish compatibility with every Samsung model, USB transport, every iPhone/iOS release or long unattended sessions. CarPlay wallpaper is controlled by the iPhone; Maverick artwork affects HaloPlay's own interface only.
+
+Backup helper checks: 28 tests passed, including malformed archive and exact inventory coverage cases. Three snapshot enumeration tests passed, including explicit recovery-key exclusion and rejection of symbolic links.
