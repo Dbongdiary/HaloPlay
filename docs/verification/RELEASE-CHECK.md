@@ -15,3 +15,5 @@ Verified on 14 November 2026.
 The test phone reports Samsung SM-A235F (Android 14); the owner originally described it as an A20. Evidence does not establish compatibility with every Samsung model, USB transport, every iPhone/iOS release or long unattended sessions. CarPlay wallpaper is controlled by the iPhone; Maverick artwork affects HaloPlay's own interface only.
 
 Backup helper checks: 28 tests passed, including malformed archive and exact inventory coverage cases. Three snapshot enumeration tests passed, including explicit recovery-key exclusion and rejection of symbolic links.
+
+The complete encrypted workspace snapshot was restored successfully: 43,581 files and 4,421,118,489 original bytes. Every restored file matched its encrypted inventory. The external recovery key and generated upload destination are absent from the recovered snapshot. See `workspace-recovery.json`.

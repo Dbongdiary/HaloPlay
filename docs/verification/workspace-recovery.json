@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "verifiedAtUtc": "2026-11-14T05:41:32.551394+00:00",
+  "verification": "Actual age decryption and complete restore, followed by independent inventory coverage, file-size, permission and selected-hash checks.",
+  "restoredFileCount": 43581,
+  "restoredFileBytes": 4421118489,
+  "encryptedArchiveBytes": 3175133269,
+  "encryptedArchiveSha256": "9c9d6e50b69733ad70892bf11d21105e11c86e7c73b55b6c161a6215da25c700",
+  "helperVerifiedEveryInventoriedFile": true,
+  "inventoryCoverageExact": true,
+  "restoreRootMode": "0700",
+  "regularFilesPrivate": true,
+  "keyAbsent": true,
+  "generatedUploadDestinationAbsent": true,
+  "selectedFiles": [
+    {
+      "path": "work/haloplay-receiver/shared/src/main/java/com/shilapi/xcertplay/airplay/AirPlaySession.kt",
+      "sha256": "9b676cec6a8ae5d8193185845bd161267e23b6df8ac13718205752c86344fbbf",
+      "matchesInventoryAndCurrentSource": true
+    },
+    {
+      "path": "work/haloplay-receiver/shared/src/main/java/com/shilapi/xcertplay/airplay/CarPlayMediaEngine.kt",
+      "sha256": "1305dc056d8faffb0fd9d6e783dd47944b73ab815ba8204aa5fdae59bbc12ebe",
+      "matchesInventoryAndCurrentSource": true
+    },
+    {
+      "path": "work/haloplay-receiver/shared/src/main/java/com/shilapi/xcertplay/network/CarPlayVpnService.kt",
+      "sha256": "aa22f5ea58d0b34b328a8b9cdca498e95b32a9dfe014f3e862f7b0599521d94a",
+      "matchesInventoryAndCurrentSource": true
+    },
+    {
+      "path": "work/haloplay-receiver/common/src/main/java/com/shilapi/xcertplay/HaloNativeFacade.kt",
+      "sha256": "89fa9ae03a1e1412730abf2a64751eee9aeee5d4154927d1f777d18b37b6022e",
+      "matchesInventoryAndCurrentSource": true
+    },
+    {
+      "path": "work/haloplay-receiver/common/src/main/assets/ui/assets/app.js",
+      "sha256": "cae4abb80254e7a4964f3448c7e93171ba408b909f8a00e0906799d807476085",
+      "matchesInventoryAndCurrentSource": true
+    },
+    {
+      "path": "outputs/HaloPlay-0.2.1-private.apk",
+      "sha256": "3189fefb3c9771813507605af7987bed27151688e93f2eb3887b313483e6ab14",
+      "matchesInventoryAndCurrentSource": true
+    }
+  ],
+  "restoredApkMatchesStagedRelease": true,
+  "recoveredExecutablesRun": false,
+  "keyOrPrivateContentsPrinted": false,
+  "temporaryRestoreRemoved": true,
+  "limitations": "This validates recovery of this snapshot. Ordinary deletion is not a guarantee of secure erasure from storage or backups."
+}
