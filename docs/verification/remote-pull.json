@@ -1,0 +1,21 @@
+{
+  "verifiedAtUtc": "2026-11-14T05:55:02.388902+00:00",
+  "repository": "Dbongdiary/HaloPlay",
+  "downloadedCommit": "68bfbb1b5ea14c9643d0ede24922c212eeae0da8",
+  "method": "Fresh private GitHub clone plus fast-forward pulls over SSH",
+  "encryptedPartsVerified": 76,
+  "encryptedArchiveBytes": 3175133269,
+  "encryptedArchiveSha256": "9c9d6e50b69733ad70892bf11d21105e11c86e7c73b55b6c161a6215da25c700",
+  "combinedStreamVerified": true,
+  "rootChecksumEntriesVerified": 79,
+  "apk": {
+    "file": "releases/HaloPlay-0.2.1-private.apk",
+    "sha256": "3189fefb3c9771813507605af7987bed27151688e93f2eb3887b313483e6ab14",
+    "signatureVerified": true,
+    "signingCertificateSha256": "91cd628357253f1b8865cc6d6e03a400428930cb5d0f3d5629b2c6b07cc0eb12",
+    "installDryRunPassed": true
+  },
+  "privateDataDecrypted": false,
+  "downloadedHelperTestsPassed": 28,
+  "scope": "Downloaded encrypted artifacts and signed APK only; full decryption/restore verification is recorded separately."
+}
