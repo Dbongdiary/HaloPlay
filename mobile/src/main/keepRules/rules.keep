@@ -1,0 +1,23 @@
+# Release shrinking/obfuscation raises the cost of casual inspection; it is not a secrecy boundary.
+# The crypto provider resolves algorithms reflectively by their registered class names.
+-keep class org.bouncycastle.** { *; }
+# Bouncy Castle ships optional desktop LDAP certificate stores. Android has no JNDI,
+# and HaloPlay never uses LDAP/remote certificate-store or CRL retrieval. These are
+# the exact optional desktop types reported by R8; do not suppress missing classes globally.
+-dontwarn javax.naming.NamingEnumeration
+-dontwarn javax.naming.NamingException
+-dontwarn javax.naming.directory.Attribute
+-dontwarn javax.naming.directory.Attributes
+-dontwarn javax.naming.directory.DirContext
+-dontwarn javax.naming.directory.InitialDirContext
+-dontwarn javax.naming.directory.SearchControls
+-dontwarn javax.naming.directory.SearchResult
+# JNI entry points and the native-thrown exception have fixed binary names.
+-keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }
+-keep class com.shilapi.xcertplay.transport.LinuxI2cNativeException {
+    public <init>(int, java.lang.String);
+}
+# Optional app_process helpers are selected by existing class-name contracts.
+-keepclasseswithmembers class com.shilapi.xcertplay.** {
+    public static void main(java.lang.String[]);
+}

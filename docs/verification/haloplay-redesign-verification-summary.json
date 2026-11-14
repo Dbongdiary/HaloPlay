@@ -1,0 +1,66 @@
+{
+  "scope": "Combined results from the initial full suite plus the successful focused rerun; not a single fresh full-suite run after final edits. Home and the second focused shared task reused valid cached results.",
+  "initialFullSuite": "haloplay-redesign-initial-full-suite-counts.json",
+  "focusedResult": "haloplay-redesign-focused-results-20261114T045221Z.json",
+  "focusedExitCode": 0,
+  "focusedSummary": {
+    "shared": {
+      "classes": 2,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "common": {
+      "classes": 10,
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "focusedFreshClasses": {
+    "shared": 0,
+    "common": 10
+  },
+  "combined": {
+    "shared": {
+      "classes": 275,
+      "tests": 1800,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "common": {
+      "classes": 215,
+      "tests": 1738,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "home": {
+      "classes": 2,
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total": {
+    "tests": 3549,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "resolvedFailures": [
+    "CarPlayBonjourDualStackTest diagnostic log sink/format migration",
+    "CarPlayScreenTest launcher manifest migration",
+    "HomeCompactLayoutTest visible Spanned text comparison"
+  ],
+  "lintErrors": {
+    "mobileDebug": 0,
+    "mobileRelease": 0,
+    "homeDebug": 0,
+    "maphostDebug": 0
+  }
+}

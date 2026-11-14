@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-effects="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#08131f">
+  <title>HaloPlay</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/receiver.css">
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"><div class="ambient-orb orb-one"></div><div class="ambient-orb orb-two"></div><div class="ambient-orb orb-three"></div><div class="ambient-grain"></div></div>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#home" aria-label="HaloPlay home"><img src="./assets/icon.svg" width="40" height="40" alt=""><span>halo<span class="brand-light">play</span><span class="brand-dot">.</span></span></a>
+      <button class="environment-chip" data-action="about" aria-label="About HaloPlay"><span class="status-dot muted" id="header-status-dot"></span><span id="runtime-label">LOCAL RECEIVER</span><span class="chip-info" aria-hidden="true">i</span></button>
+      <div class="header-tools"><time class="clock" id="clock"></time><button class="icon-button" data-action="toggle-theme" aria-label="Switch appearance" data-icon="sun"></button><button class="icon-button fullscreen-button" data-action="fullscreen" aria-label="Full screen" data-icon="expand"></button></div>
+    </header>
+    <div class="app-layout">
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item" data-route="home" aria-current="page"><span data-icon="home"></span><span>Home</span></button>
+        <button class="nav-item" data-route="carplay"><span data-icon="monitor"></span><span>CarPlay</span></button>
+        <button class="nav-item" data-route="settings"><span data-icon="sliders"></span><span>Settings</span></button>
+        <button class="nav-item" data-route="device"><span data-icon="pulse"></span><span>Device</span></button>
+        <div class="nav-spacer"></div>
+        <button class="nav-item nav-help" data-route="help"><span data-icon="help"></span><span>Help</span></button>
+      </nav>
+      <main id="main-content" class="main-content" tabindex="-1" aria-live="off"></main>
+    </div>
+    <footer class="app-footer"><span class="footer-device"><span class="tiny-icon" data-icon="phone"></span><span id="display-name">Android receiver</span></span><span id="offline-status">Local connection · settings stay here</span><button data-route="help"><span data-icon="help"></span>Connection help</button></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Enable JavaScript to use the HaloPlay interface.</p></noscript>
+  <script src="./assets/icons.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

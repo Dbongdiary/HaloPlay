@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="haloplay_local_connection">連線在此裝置上處理，不使用驗證伺服器。</string>
+</resources>

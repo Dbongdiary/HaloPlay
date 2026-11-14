@@ -1,0 +1,2628 @@
+{
+  "exitCode": 0,
+  "startedEpoch": 1794633736.385587,
+  "fullSharedSuite": true,
+  "previousResultsSnapshot": "/Users/souravbanerjee/Documents/Codex/2026-11-14/new-chat/work/qa/haloplay-hardening-previous-results-20261114T052216Z.json",
+  "modules": {
+    "shared": [
+      {
+        "name": "com.shilapi.xcertplay.BluetoothDiagnosticSnapshotTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:42.932Z",
+        "xmlModifiedEpoch": 1794633830.4487374
+      },
+      {
+        "name": "com.shilapi.xcertplay.adb.LocalAdbApprovalTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:47.003Z",
+        "xmlModifiedEpoch": 1794633830.4485767
+      },
+      {
+        "name": "com.shilapi.xcertplay.adb.LocalAdbInteractiveTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:51.479Z",
+        "xmlModifiedEpoch": 1794633830.4489892
+      },
+      {
+        "name": "com.shilapi.xcertplay.adb.LocalAdbTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:51.486Z",
+        "xmlModifiedEpoch": 1794633830.449266
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayControlDiagnosticsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:51.974Z",
+        "xmlModifiedEpoch": 1794633830.4494708
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayCryptoAndroidCompatibilityTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:51.979Z",
+        "xmlModifiedEpoch": 1794633830.4495125
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayCryptoChachaTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:54.271Z",
+        "xmlModifiedEpoch": 1794633830.4497743
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayDisplaySettingsTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:54.462Z",
+        "xmlModifiedEpoch": 1794633830.4497638
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayEventPeerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:54.466Z",
+        "xmlModifiedEpoch": 1794633830.449956
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayHidInputSemanticsTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.175Z",
+        "xmlModifiedEpoch": 1794633830.4499733
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayIapTunnelStreamTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.186Z",
+        "xmlModifiedEpoch": 1794633830.4501631
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayInfoPlistTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.214Z",
+        "xmlModifiedEpoch": 1794633830.4505985
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayPeerDiagnosticsTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.272Z",
+        "xmlModifiedEpoch": 1794633830.45034
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlaySessionAuthorizationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.277Z",
+        "xmlModifiedEpoch": 1794633830.450553
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayTouchSlotsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.391Z",
+        "xmlModifiedEpoch": 1794633830.4507875
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AirPlayTouchTraceCostTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.393Z",
+        "xmlModifiedEpoch": 1794633830.4508145
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AppMicrophoneRequestTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.455Z",
+        "xmlModifiedEpoch": 1794633830.4511824
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AudioDuckCommandTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.461Z",
+        "xmlModifiedEpoch": 1794633830.4510026
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.AudioStreamCodecTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.516Z",
+        "xmlModifiedEpoch": 1794633830.4511924
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.BplistCodecDateTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.520Z",
+        "xmlModifiedEpoch": 1794633830.4513812
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.BplistCodecHostileInputTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.526Z",
+        "xmlModifiedEpoch": 1794633830.451852
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.BufferedAudioSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:57.684Z",
+        "xmlModifiedEpoch": 1794633830.4516437
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.BufferedAudioStreamTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:22:58.889Z",
+        "xmlModifiedEpoch": 1794633830.453225
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.BufferedMusicClockTrimTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:00.065Z",
+        "xmlModifiedEpoch": 1794633830.4521492
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayAudioStreamIsolationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.423Z",
+        "xmlModifiedEpoch": 1794633830.4532251
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayClusterDisplayTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.465Z",
+        "xmlModifiedEpoch": 1794633830.4539058
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayDisplayScaleTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.472Z",
+        "xmlModifiedEpoch": 1794633830.4537144
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayMediaButtonTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.479Z",
+        "xmlModifiedEpoch": 1794633830.4554935
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayMediaEngineTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.485Z",
+        "xmlModifiedEpoch": 1794633830.455038
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlaySessionCleanupIsolationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:07.511Z",
+        "xmlModifiedEpoch": 1794633830.4553335
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlaySizeTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.040Z",
+        "xmlModifiedEpoch": 1794633830.455551
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CarPlayUiScaleTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.042Z",
+        "xmlModifiedEpoch": 1794633830.455778
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.ClusterContentTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.046Z",
+        "xmlModifiedEpoch": 1794633830.4563851
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.ClusterTurnCardOverlayTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.097Z",
+        "xmlModifiedEpoch": 1794633830.4559703
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.ControlReceiveBoundsTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.113Z",
+        "xmlModifiedEpoch": 1794633830.4561963
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.CurrentScreenListenerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.169Z",
+        "xmlModifiedEpoch": 1794633830.4564066
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.FeedbackPositionMonitorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.207Z",
+        "xmlModifiedEpoch": 1794633830.4566414
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.IapPackageBoundsTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.210Z",
+        "xmlModifiedEpoch": 1794633830.4572299
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.IapTunnelPeerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:08.216Z",
+        "xmlModifiedEpoch": 1794633830.4568398
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.IphoneCornerMaskProtocolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:09.640Z",
+        "xmlModifiedEpoch": 1794633830.4570467
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.IphoneCornerMaskSessionTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:09.641Z",
+        "xmlModifiedEpoch": 1794633830.4574704
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.MicrophonePacketizerTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:09.665Z",
+        "xmlModifiedEpoch": 1794633830.4574952
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.MicrophoneStartTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:09.669Z",
+        "xmlModifiedEpoch": 1794633830.4576995
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.NtpClockPeerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:09.682Z",
+        "xmlModifiedEpoch": 1794633830.4579325
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.RealtimeMusicClockTrimTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:12.330Z",
+        "xmlModifiedEpoch": 1794633830.4588199
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.RtpClockProbeTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:12.732Z",
+        "xmlModifiedEpoch": 1794633830.458399
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.SafeAreaTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:12.733Z",
+        "xmlModifiedEpoch": 1794633830.4586744
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.ScreenCodecTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:12.735Z",
+        "xmlModifiedEpoch": 1794633830.4592812
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.ScreenStreamPeerTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:12.737Z",
+        "xmlModifiedEpoch": 1794633830.4591186
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.StreamReceiveStatsTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:17.762Z",
+        "xmlModifiedEpoch": 1794633830.4615977
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.VideoInCarTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:17.767Z",
+        "xmlModifiedEpoch": 1794633830.459551
+      },
+      {
+        "name": "com.shilapi.xcertplay.airplay.VideoSettingsChannelPeerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:17.771Z",
+        "xmlModifiedEpoch": 1794633830.459736
+      },
+      {
+        "name": "com.shilapi.xcertplay.compat.AudioFocusRequestCompatTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:18.480Z",
+        "xmlModifiedEpoch": 1794633830.4623363
+      },
+      {
+        "name": "com.shilapi.xcertplay.compat.Base64CompatTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:18.948Z",
+        "xmlModifiedEpoch": 1794633830.4622808
+      },
+      {
+        "name": "com.shilapi.xcertplay.diagnostics.ReceiverLogPrivacyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:18.963Z",
+        "xmlModifiedEpoch": 1794633830.4625971
+      },
+      {
+        "name": "com.shilapi.xcertplay.glance.CarPlayGlanceTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:18.966Z",
+        "xmlModifiedEpoch": 1794633830.463122
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.AmbientWorkerOwnerLockSymlinkTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.354Z",
+        "xmlModifiedEpoch": 1794633830.464449
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.AmbientWorkerOwnerLockTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.363Z",
+        "xmlModifiedEpoch": 1794633830.4635813
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BluetoothPauseOutcomeTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.622Z",
+        "xmlModifiedEpoch": 1794633830.46552
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BluetoothSuspendLeaseTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.624Z",
+        "xmlModifiedEpoch": 1794633830.46541
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BluetoothSuspendLifecycleTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.635Z",
+        "xmlModifiedEpoch": 1794633830.4661238
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.Byd13CatalogProbeTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.866Z",
+        "xmlModifiedEpoch": 1794633830.4659133
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydAmapAdapterTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.874Z",
+        "xmlModifiedEpoch": 1794633830.4661753
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydAmbientLightPolicyTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.880Z",
+        "xmlModifiedEpoch": 1794633830.4664092
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydBatteryReadinessTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.884Z",
+        "xmlModifiedEpoch": 1794633830.4667394
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydBatteryTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.952Z",
+        "xmlModifiedEpoch": 1794633830.4666352
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydBootStartRepairTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.955Z",
+        "xmlModifiedEpoch": 1794633830.4677799
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydCallPopupChannelTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:19.957Z",
+        "xmlModifiedEpoch": 1794633830.4669747
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydCallPopupLeaseTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:20.705Z",
+        "xmlModifiedEpoch": 1794633830.467187
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydCarMusicRhythmTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:20.708Z",
+        "xmlModifiedEpoch": 1794633830.4677813
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydCarPlayCallLifecycleTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:20.751Z",
+        "xmlModifiedEpoch": 1794633830.4681299
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydCarPlayCallQuotingTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:29.944Z",
+        "xmlModifiedEpoch": 1794633830.4684014
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterFrameTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:30.030Z",
+        "xmlModifiedEpoch": 1794633830.469002
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterMapPauseTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:30.041Z",
+        "xmlModifiedEpoch": 1794633830.4690433
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterNaviModeTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.090Z",
+        "xmlModifiedEpoch": 1794633830.4697194
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterSongNoteTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.092Z",
+        "xmlModifiedEpoch": 1794633830.4695268
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterSongTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.131Z",
+        "xmlModifiedEpoch": 1794633830.4703734
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterSongTimerTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.140Z",
+        "xmlModifiedEpoch": 1794633830.4711354
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydClusterSpeedReaderTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.227Z",
+        "xmlModifiedEpoch": 1794633830.4706342
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydFactoryTurnCodeTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.228Z",
+        "xmlModifiedEpoch": 1794633830.4709427
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydHudBridgeTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.229Z",
+        "xmlModifiedEpoch": 1794633830.4712095
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydHudPayloadTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.235Z",
+        "xmlModifiedEpoch": 1794633830.471825
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydHudProtocolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.236Z",
+        "xmlModifiedEpoch": 1794633830.4714599
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydHudRouteStateTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.237Z",
+        "xmlModifiedEpoch": 1794633830.4717965
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydOptionalOutputSettingsTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.240Z",
+        "xmlModifiedEpoch": 1794633830.4724083
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydParkedStateTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.262Z",
+        "xmlModifiedEpoch": 1794633830.4723988
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydStandaloneSessionTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.263Z",
+        "xmlModifiedEpoch": 1794633830.4726887
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydStandaloneStreetTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.270Z",
+        "xmlModifiedEpoch": 1794633830.4726672
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydTyresTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.282Z",
+        "xmlModifiedEpoch": 1794633830.4728746
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydVehicleFieldStoreTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.286Z",
+        "xmlModifiedEpoch": 1794633830.4729862
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.BydWheelSpeedTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.399Z",
+        "xmlModifiedEpoch": 1794633830.473082
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.CarPlayCallKeyPolicyTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.400Z",
+        "xmlModifiedEpoch": 1794633830.473252
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.CarPlayCallStateTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.401Z",
+        "xmlModifiedEpoch": 1794633830.473281
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.CarPlayCallWatchOwnershipTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.403Z",
+        "xmlModifiedEpoch": 1794633830.4735587
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.CarPlayCallWritesTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.448Z",
+        "xmlModifiedEpoch": 1794633830.4734714
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.ClusterSongWriteResultTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.451Z",
+        "xmlModifiedEpoch": 1794633830.473655
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.ClusterTurnGuidanceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.452Z",
+        "xmlModifiedEpoch": 1794633830.4737344
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.ClusterTurnOverlayExpiryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.453Z",
+        "xmlModifiedEpoch": 1794633830.4740825
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.DiLink3ClusterModeSessionTest",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.479Z",
+        "xmlModifiedEpoch": 1794633830.4742224
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.DiLink3ClusterRecoveryJournalTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.484Z",
+        "xmlModifiedEpoch": 1794633830.4744751
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.DiLink3ClusterRecoveryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:31.486Z",
+        "xmlModifiedEpoch": 1794633830.4744701
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.FceClusterBridgeTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.540Z",
+        "xmlModifiedEpoch": 1794633830.4747047
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.FceClusterOutputTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.632Z",
+        "xmlModifiedEpoch": 1794633830.4749537
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.FceManeuverCodesTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.636Z",
+        "xmlModifiedEpoch": 1794633830.4752464
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.NavigationOutputWorkerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.637Z",
+        "xmlModifiedEpoch": 1794633830.4751472
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.OemClusterHoldSessionTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.642Z",
+        "xmlModifiedEpoch": 1794633830.4758303
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.VehicleProbeBatteryConcurrencyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.646Z",
+        "xmlModifiedEpoch": 1794633830.4759982
+      },
+      {
+        "name": "com.shilapi.xcertplay.hud.VehicleProbePublicationSafetyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.692Z",
+        "xmlModifiedEpoch": 1794633830.4764278
+      },
+      {
+        "name": "com.shilapi.xcertplay.iap2.Iap2ProtocolTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.701Z",
+        "xmlModifiedEpoch": 1794633830.47624
+      },
+      {
+        "name": "com.shilapi.xcertplay.iap2.message.Iap2LaneGuidanceTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.707Z",
+        "xmlModifiedEpoch": 1794633830.4764283
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientAlbumPaletteTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.709Z",
+        "xmlModifiedEpoch": 1794633830.4766288
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientLampSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.725Z",
+        "xmlModifiedEpoch": 1794633830.4770415
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicActivityPolicyTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.729Z",
+        "xmlModifiedEpoch": 1794633830.4768424
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicBandAnalyzerTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.731Z",
+        "xmlModifiedEpoch": 1794633830.4771755
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicColorDetectorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.802Z",
+        "xmlModifiedEpoch": 1794633830.4775355
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicDynamicsTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.804Z",
+        "xmlModifiedEpoch": 1794633830.4774406
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicEnvelopeBandsTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.807Z",
+        "xmlModifiedEpoch": 1794633830.477622
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicEnvelopeTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.807Z",
+        "xmlModifiedEpoch": 1794633830.477751
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicPaletteBassTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.808Z",
+        "xmlModifiedEpoch": 1794633830.4778085
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicSamplingTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.818Z",
+        "xmlModifiedEpoch": 1794633830.4779735
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicSettingsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.820Z",
+        "xmlModifiedEpoch": 1794633830.478166
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AmbientMusicTickingTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.877Z",
+        "xmlModifiedEpoch": 1794633830.4781759
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AndroidMediaSinkCodecDetachTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:32.902Z",
+        "xmlModifiedEpoch": 1794633830.4788527
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AndroidMediaSinkDetachTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.200Z",
+        "xmlModifiedEpoch": 1794633830.4786305
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AndroidMediaSinkStateTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.370Z",
+        "xmlModifiedEpoch": 1794633830.491387
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioBufferProgressTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.403Z",
+        "xmlModifiedEpoch": 1794633830.4892945
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioChannelMappingTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.421Z",
+        "xmlModifiedEpoch": 1794633830.4902809
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioClockTrimTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.426Z",
+        "xmlModifiedEpoch": 1794633830.4905229
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioCodecOutputReleaseTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.550Z",
+        "xmlModifiedEpoch": 1794633830.4907234
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioFocusAutoYieldTest",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:35.600Z",
+        "xmlModifiedEpoch": 1794633830.49109
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioRebufferCapacityTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:36.867Z",
+        "xmlModifiedEpoch": 1794633830.491289
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioRebufferDiagnosticsTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:36.932Z",
+        "xmlModifiedEpoch": 1794633830.491501
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.AudioTrackAttributesCompatibilityTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:36.949Z",
+        "xmlModifiedEpoch": 1794633830.4916644
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.CallEarpieceFallbackTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.032Z",
+        "xmlModifiedEpoch": 1794633830.4917467
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.CallSpeakerphoneTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.162Z",
+        "xmlModifiedEpoch": 1794633830.4918303
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.CarPlayPlaybackStatusTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.272Z",
+        "xmlModifiedEpoch": 1794633830.4919305
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.CarPlayTouchMapperTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.275Z",
+        "xmlModifiedEpoch": 1794633830.4922857
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.CarPlayVideoLayoutTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.315Z",
+        "xmlModifiedEpoch": 1794633830.4921055
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.EchoReferenceTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.316Z",
+        "xmlModifiedEpoch": 1794633830.4922767
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.FramePacerTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.318Z",
+        "xmlModifiedEpoch": 1794633830.492552
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.LegacyAudioFallbackTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.323Z",
+        "xmlModifiedEpoch": 1794633830.4926412
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.LiveVideoMeterTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.325Z",
+        "xmlModifiedEpoch": 1794633830.4927638
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaAudioBufferTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.325Z",
+        "xmlModifiedEpoch": 1794633830.4928257
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaClockTrimTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.326Z",
+        "xmlModifiedEpoch": 1794633830.4929526
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaCodecStartupTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.397Z",
+        "xmlModifiedEpoch": 1794633830.492993
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaCodecSupportTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.400Z",
+        "xmlModifiedEpoch": 1794633830.4931133
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaFailureSummaryTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.401Z",
+        "xmlModifiedEpoch": 1794633830.4931479
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MediaPacketLagGuardTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.404Z",
+        "xmlModifiedEpoch": 1794633830.4932816
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MicrophoneCaptureStatsTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.408Z",
+        "xmlModifiedEpoch": 1794633830.4933197
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MicrophoneNoAudioRestartTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:37.428Z",
+        "xmlModifiedEpoch": 1794633830.4934518
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MicrophoneSourceFallbackTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:39.523Z",
+        "xmlModifiedEpoch": 1794633830.493509
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.MtkDecoderTuningTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:39.695Z",
+        "xmlModifiedEpoch": 1794633830.4936426
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.NavigationAudioGainTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:39.698Z",
+        "xmlModifiedEpoch": 1794633830.4937193
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.NavigationPlaybackTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:39.839Z",
+        "xmlModifiedEpoch": 1794633830.4938035
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.NavigationPromptFocusTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:39.846Z",
+        "xmlModifiedEpoch": 1794633830.4944077
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.OpusEncoderSupportTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.059Z",
+        "xmlModifiedEpoch": 1794633830.4939837
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.PacingDelayTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.074Z",
+        "xmlModifiedEpoch": 1794633830.4942129
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.ParkingOutputTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.077Z",
+        "xmlModifiedEpoch": 1794633830.494623
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.SoftwareOpusEncoderTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.145Z",
+        "xmlModifiedEpoch": 1794633830.4946098
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.TelephonyMicrophoneSourceTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.279Z",
+        "xmlModifiedEpoch": 1794633830.4948084
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.TelephonyMicrophoneTest",
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:40.283Z",
+        "xmlModifiedEpoch": 1794633830.4951627
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoBacklogRecoveryTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.056Z",
+        "xmlModifiedEpoch": 1794633830.4950066
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoDecodeQueueTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.057Z",
+        "xmlModifiedEpoch": 1794633830.4951897
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoFramesAtOnceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.061Z",
+        "xmlModifiedEpoch": 1794633830.495363
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoOperatingRateTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.061Z",
+        "xmlModifiedEpoch": 1794633830.4953833
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoOutputThreadTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.063Z",
+        "xmlModifiedEpoch": 1794633830.4955323
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VideoSurfaceHandoffTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.089Z",
+        "xmlModifiedEpoch": 1794633830.4955552
+      },
+      {
+        "name": "com.shilapi.xcertplay.media.VoiceFilterTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.725Z",
+        "xmlModifiedEpoch": 1794633830.4959004
+      },
+      {
+        "name": "com.shilapi.xcertplay.mfi.LocalMfiAuthenticationClientTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.756Z",
+        "xmlModifiedEpoch": 1794633830.4957187
+      },
+      {
+        "name": "com.shilapi.xcertplay.mfi.MfiAuthenticationClientTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.828Z",
+        "xmlModifiedEpoch": 1794633830.4958909
+      },
+      {
+        "name": "com.shilapi.xcertplay.mfi.MfiSelfCheckTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.846Z",
+        "xmlModifiedEpoch": 1794633830.4960415
+      },
+      {
+        "name": "com.shilapi.xcertplay.mfi.RemoteMfiAuthenticationClientTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:41.851Z",
+        "xmlModifiedEpoch": 1794633830.4961324
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.AirPlayControlAdmissionTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:42.671Z",
+        "xmlModifiedEpoch": 1794633830.4968488
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.AirPlayDualListenerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:42.818Z",
+        "xmlModifiedEpoch": 1794633830.4963324
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.AirPlayPortSelectorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "timestamp": "2026-11-14T05:23:42.821Z",
+        "xmlModifiedEpoch": 1794633830.501173
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.AirPlayTcpAcceptTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:42.827Z",
+        "xmlModifiedEpoch": 1794633830.497118
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.BluetoothManifestTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:42.850Z",
+        "xmlModifiedEpoch": 1794633830.497303
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotAdbFallbackTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:42.891Z",
+        "xmlModifiedEpoch": 1794633830.4974985
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotConfigReadTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.100Z",
+        "xmlModifiedEpoch": 1794633830.4981775
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotConfigWriteTest",
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.260Z",
+        "xmlModifiedEpoch": 1794633830.4994888
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotOffReportTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.371Z",
+        "xmlModifiedEpoch": 1794633830.500066
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotStatusTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.413Z",
+        "xmlModifiedEpoch": 1794633830.5004196
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarHotspotTetheringTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.455Z",
+        "xmlModifiedEpoch": 1794633830.5006893
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarPlayBonjourProbeLineTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:43.981Z",
+        "xmlModifiedEpoch": 1794633830.5008564
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarPlayBonjourTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.031Z",
+        "xmlModifiedEpoch": 1794633830.501093
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarPlayVpnListenerScopeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.034Z",
+        "xmlModifiedEpoch": 1794633830.5012622
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.CarPlayVpnScopeTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.040Z",
+        "xmlModifiedEpoch": 1794633830.5019302
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotAddressPolicyTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.136Z",
+        "xmlModifiedEpoch": 1794633830.5014281
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotAddressRecoveryTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.138Z",
+        "xmlModifiedEpoch": 1794633830.5016367
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotInterfaceBssidTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.141Z",
+        "xmlModifiedEpoch": 1794633830.5018344
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinCapabilityTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.148Z",
+        "xmlModifiedEpoch": 1794633830.5020154
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinElementTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.227Z",
+        "xmlModifiedEpoch": 1794633830.502653
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinFirmwareTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.228Z",
+        "xmlModifiedEpoch": 1794633830.5021777
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinJournalTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.232Z",
+        "xmlModifiedEpoch": 1794633830.5023885
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinNormalizedTransactionTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.270Z",
+        "xmlModifiedEpoch": 1794633830.502575
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinPlatformTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.348Z",
+        "xmlModifiedEpoch": 1794633830.5027595
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinRepairTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.364Z",
+        "xmlModifiedEpoch": 1794633830.502949
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.HotspotJoinTransactionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.366Z",
+        "xmlModifiedEpoch": 1794633830.5034163
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.LegacyHotspotRadioTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.369Z",
+        "xmlModifiedEpoch": 1794633830.5031073
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.LocalOnlyHotspotInterfacePolicyTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.370Z",
+        "xmlModifiedEpoch": 1794633830.5032635
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.LocalOnlyHotspotRadioInfoTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.370Z",
+        "xmlModifiedEpoch": 1794633830.503407
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotCompanionTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.372Z",
+        "xmlModifiedEpoch": 1794633830.504328
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotDetailsDifferTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.374Z",
+        "xmlModifiedEpoch": 1794633830.5036168
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotEthernetCarrierTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.418Z",
+        "xmlModifiedEpoch": 1794633830.5038168
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotMobileDataTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.423Z",
+        "xmlModifiedEpoch": 1794633830.5039847
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotOwnershipTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.469Z",
+        "xmlModifiedEpoch": 1794633830.5041804
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.ManualHotspotReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.501Z",
+        "xmlModifiedEpoch": 1794633830.5043967
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.P2pConfigBuildDiagnosticsTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.508Z",
+        "xmlModifiedEpoch": 1794633830.5045762
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.P2pOwnershipTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.522Z",
+        "xmlModifiedEpoch": 1794633830.5045588
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.P2pStartupRecoveryTest",
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.525Z",
+        "xmlModifiedEpoch": 1794633830.504948
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.PlatformTetheringStartTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.539Z",
+        "xmlModifiedEpoch": 1794633830.504742
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.TcpLivenessTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.545Z",
+        "xmlModifiedEpoch": 1794633830.504871
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WifiAutojoinSwitchTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:44.557Z",
+        "xmlModifiedEpoch": 1794633830.505111
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WifiP2pLegacyChannelsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.007Z",
+        "xmlModifiedEpoch": 1794633830.5051353
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WifiScanPauseJournalTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.008Z",
+        "xmlModifiedEpoch": 1794633830.5052645
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WifiScanPauseSessionTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.011Z",
+        "xmlModifiedEpoch": 1794633830.5056474
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WifiScanPauseTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.015Z",
+        "xmlModifiedEpoch": 1794633830.5054216
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WirelessHostAddressTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.033Z",
+        "xmlModifiedEpoch": 1794633830.5055897
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WirelessHotspotManagerTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.033Z",
+        "xmlModifiedEpoch": 1794633830.5057411
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WirelessReceiveDiagnosticsTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.034Z",
+        "xmlModifiedEpoch": 1794633830.505862
+      },
+      {
+        "name": "com.shilapi.xcertplay.network.WirelessStartupDiagnosticsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.040Z",
+        "xmlModifiedEpoch": 1794633830.5059175
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.CarPlayControllerFirstFrameTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.043Z",
+        "xmlModifiedEpoch": 1794633830.506042
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.CarPlayControllerTouchQueueTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:45.075Z",
+        "xmlModifiedEpoch": 1794633830.5068543
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.CarPlayControllerTraceWantedTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.029Z",
+        "xmlModifiedEpoch": 1794633830.5061843
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.ConnectionIoDiagnosticsTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.036Z",
+        "xmlModifiedEpoch": 1794633830.5063396
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.DashboardMapEligibilityTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.041Z",
+        "xmlModifiedEpoch": 1794633830.5065093
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.FirstTcpWatchdogTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.042Z",
+        "xmlModifiedEpoch": 1794633830.5066953
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.ManualHotspotConfigTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.048Z",
+        "xmlModifiedEpoch": 1794633830.5068595
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.ManualHotspotProvisioningTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.050Z",
+        "xmlModifiedEpoch": 1794633830.5071416
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.ManualHotspotValidationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.051Z",
+        "xmlModifiedEpoch": 1794633830.5078564
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.MfiTargetConfigTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.051Z",
+        "xmlModifiedEpoch": 1794633830.5076745
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.VideoInCarGateTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.052Z",
+        "xmlModifiedEpoch": 1794633830.5078726
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.WiredConfigurationActionTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.054Z",
+        "xmlModifiedEpoch": 1794633830.5080695
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.WiredStartAgainTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.055Z",
+        "xmlModifiedEpoch": 1794633830.5080428
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.WiredStartWatchdogTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.055Z",
+        "xmlModifiedEpoch": 1794633830.5082448
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.WirelessConnectionProofTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.057Z",
+        "xmlModifiedEpoch": 1794633830.5082462
+      },
+      {
+        "name": "com.shilapi.xcertplay.orchestration.WirelessHandoffTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.058Z",
+        "xmlModifiedEpoch": 1794633830.5083935
+      },
+      {
+        "name": "com.shilapi.xcertplay.telecom.PhoneAudioRouteControllerTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.059Z",
+        "xmlModifiedEpoch": 1794633830.5084395
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Android7UsbReadTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.099Z",
+        "xmlModifiedEpoch": 1794633830.50892
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Android8UsbReadTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:47.116Z",
+        "xmlModifiedEpoch": 1794633830.5086217
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.BluetoothLinkCheckTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.090Z",
+        "xmlModifiedEpoch": 1794633830.5087888
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.BluetoothRadioCheckTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.092Z",
+        "xmlModifiedEpoch": 1794633830.5093832
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.BluetoothRfcommDuplexStreamTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.094Z",
+        "xmlModifiedEpoch": 1794633830.50923
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Ch341DeviceMatcherTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.165Z",
+        "xmlModifiedEpoch": 1794633830.509395
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Ch341I2cStreamEncoderTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.166Z",
+        "xmlModifiedEpoch": 1794633830.509608
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.EthernetIpv6CodecTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.172Z",
+        "xmlModifiedEpoch": 1794633830.5101457
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2ControlDeadlineTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.172Z",
+        "xmlModifiedEpoch": 1794633830.5097668
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2FileTransferReceiverTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.174Z",
+        "xmlModifiedEpoch": 1794633830.5102234
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2IdentificationRejectionTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.175Z",
+        "xmlModifiedEpoch": 1794633830.5103445
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2IdentificationRetryTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.179Z",
+        "xmlModifiedEpoch": 1794633830.5106819
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2LinkEngineFileTransferTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.185Z",
+        "xmlModifiedEpoch": 1794633830.510494
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2LocationClientTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.188Z",
+        "xmlModifiedEpoch": 1794633830.5120049
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2LocationReporterTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.199Z",
+        "xmlModifiedEpoch": 1794633830.5108328
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2RouteGuidanceSubscriptionTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.201Z",
+        "xmlModifiedEpoch": 1794633830.5109816
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2RxLogTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.202Z",
+        "xmlModifiedEpoch": 1794633830.511146
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2VehicleStatusTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.204Z",
+        "xmlModifiedEpoch": 1794633830.51131
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2WiredControlClientTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.212Z",
+        "xmlModifiedEpoch": 1794633830.5114803
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2WirelessControlClientTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.220Z",
+        "xmlModifiedEpoch": 1794633830.5116532
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Iap2WirelessLinkRoleTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.224Z",
+        "xmlModifiedEpoch": 1794633830.5118208
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.IphoneUsbAdbGrantTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.225Z",
+        "xmlModifiedEpoch": 1794633830.5119712
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.LinuxI2cTransportTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.228Z",
+        "xmlModifiedEpoch": 1794633830.5121343
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.NcmTrafficCounterTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.229Z",
+        "xmlModifiedEpoch": 1794633830.5121953
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.NcmUsbBridgeFramingTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.288Z",
+        "xmlModifiedEpoch": 1794633830.5123012
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.NcmUsbBridgeWriteTimeoutTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.380Z",
+        "xmlModifiedEpoch": 1794633830.512362
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.Ntb16CodecTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.400Z",
+        "xmlModifiedEpoch": 1794633830.5124674
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbCompletionReaperTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.405Z",
+        "xmlModifiedEpoch": 1794633830.5125084
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbMuxFrameBufferTest",
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.510Z",
+        "xmlModifiedEpoch": 1794633830.5127275
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbMuxIssue100RegressionTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.593Z",
+        "xmlModifiedEpoch": 1794633830.5126867
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbMuxLogFloodTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:48.785Z",
+        "xmlModifiedEpoch": 1794633830.5129447
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbPermissionActivityProbeModernTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.049Z",
+        "xmlModifiedEpoch": 1794633830.5128791
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbPermissionActivityProbeTest",
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.117Z",
+        "xmlModifiedEpoch": 1794633830.5131037
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbPermissionReceiverTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.388Z",
+        "xmlModifiedEpoch": 1794633830.5134428
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbReadQueueCompatibilityTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.507Z",
+        "xmlModifiedEpoch": 1794633830.513296
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbReadQueuePolicyTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.550Z",
+        "xmlModifiedEpoch": 1794633830.5134983
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbSetupDiagnosticsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.614Z",
+        "xmlModifiedEpoch": 1794633830.5136795
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.UsbmuxTimedOutReadTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.619Z",
+        "xmlModifiedEpoch": 1794633830.5136418
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.VehicleSpeedNmeaTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.631Z",
+        "xmlModifiedEpoch": 1794633830.5137887
+      },
+      {
+        "name": "com.shilapi.xcertplay.transport.WirelessControlDeadlineTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:23:49.636Z",
+        "xmlModifiedEpoch": 1794633830.5151505
+      }
+    ],
+    "common": [
+      {
+        "name": "com.shilapi.xcertplay.CarPlayBonjourDualStackTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:09.040Z",
+        "xmlModifiedEpoch": 1794633867.9448013
+      },
+      {
+        "name": "com.shilapi.xcertplay.CarPlayScreenTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:14.427Z",
+        "xmlModifiedEpoch": 1794633867.9447715
+      },
+      {
+        "name": "com.shilapi.xcertplay.DiagnosticRedactorTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:19.086Z",
+        "xmlModifiedEpoch": 1794633867.945071
+      },
+      {
+        "name": "com.shilapi.xcertplay.ExternalIntentExtrasTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:19.552Z",
+        "xmlModifiedEpoch": 1794633867.945294
+      },
+      {
+        "name": "com.shilapi.xcertplay.HaloNativeFacadeTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:21.778Z",
+        "xmlModifiedEpoch": 1794633867.9454618
+      },
+      {
+        "name": "com.shilapi.xcertplay.HaloUiAssetPolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:23.586Z",
+        "xmlModifiedEpoch": 1794633867.9454648
+      },
+      {
+        "name": "com.shilapi.xcertplay.HomeCompactLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:23.595Z",
+        "xmlModifiedEpoch": 1794633867.9456396
+      },
+      {
+        "name": "com.shilapi.xcertplay.LocalOnlyAuthenticationPolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:27.302Z",
+        "xmlModifiedEpoch": 1794633867.9460096
+      },
+      {
+        "name": "com.shilapi.xcertplay.PhoneBluetoothReceiverTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:27.344Z",
+        "xmlModifiedEpoch": 1794633867.9460716
+      },
+      {
+        "name": "com.shilapi.xcertplay.update.LocalOnlyUpdateSchedulerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-14T05:24:27.387Z",
+        "xmlModifiedEpoch": 1794633867.9464395
+      }
+    ]
+  },
+  "summary": {
+    "shared": {
+      "classes": 278,
+      "tests": 1809,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "common": {
+      "classes": 10,
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "freshClasses": {
+    "shared": 278,
+    "common": 10
+  },
+  "missingClasses": {
+    "shared": [],
+    "common": []
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "scope": "Controlled local browser replay of the shipped UI with synthetic native state; fixture is outside Android assets.",
+  "nativeConnectionEvidence": "Not established by this browser test; real iPhone testing is performed separately on Android.",
+  "uniqueChecks": [
+    "MessagePort handshake",
+    "Projection geometry before video",
+    "CarPlay viewport fills the entire window",
+    "Viewport reported before videoReady",
+    "Idle state does not fake video",
+    "Connect command reaches native contract",
+    "Connecting does not claim active",
+    "Launcher never opens a fake video hole",
+    "Real native videoReady opens aperture",
+    "Aurora has a video aperture",
+    "Back restores glass controls",
+    "Glass sheet makes underlying controls inert",
+    "Glass sheet closes native touch aperture",
+    "Native Back dismisses glass sheet",
+    "Settings uses authoritative native response",
+    "Native Back on Home requests close",
+    "No horizontal page overflow",
+    "Quick reconnect/disconnect fit their glass panel",
+    "Closing picture sheet restores adjusted picture",
+    "Native CarPlay navigation re-enters immersive mode"
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "runs": [
+    {
+      "name": "compact-glass-final",
+      "path": "/Users/souravbanerjee/Documents/Codex/2026-11-14/new-chat/work/qa/rea-compact-glass-final.png",
+      "qa": {
+        "passes": [
+          "MessagePort handshake",
+          "Projection geometry before video",
+          "CarPlay viewport fills the entire window",
+          "Viewport reported before videoReady",
+          "Idle state does not fake video",
+          "Connect command reaches native contract",
+          "Connecting does not claim active",
+          "Launcher never opens a fake video hole",
+          "Real native videoReady opens aperture",
+          "Aurora has a video aperture",
+          "Back restores glass controls",
+          "Glass sheet makes underlying controls inert",
+          "Glass sheet closes native touch aperture",
+          "Native Back dismisses glass sheet",
+          "Settings uses authoritative native response",
+          "Native Back on Home requests close",
+          "No horizontal page overflow",
+          "Quick reconnect/disconnect fit their glass panel"
+        ],
+        "failures": [],
+        "diagnostics": {
+          "ready": {
+            "visibility": "visible",
+            "bridge": true,
+            "modal": null,
+            "videoReady": true,
+            "messages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "visible": false,
+                "viewportWidth": 891,
+                "viewportHeight": 400,
+                "devicePixelRatio": 1
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 891,
+                "height": 400,
+                "visible": true,
+                "viewportWidth": 891,
+                "viewportHeight": 400,
+                "devicePixelRatio": 1
+              }
+            ]
+          },
+          "layout": {
+            ".session-screen": {
+              "height": 236.703125,
+              "top": 120.296875,
+              "bottom": 357,
+              "minHeight": "0px"
+            },
+            ".controls-panel": {
+              "height": 234.703125,
+              "top": 121.296875,
+              "bottom": 356,
+              "minHeight": "auto"
+            },
+            ".controls-heading": {
+              "height": 39.015625,
+              "top": 127.296875,
+              "bottom": 166.3125,
+              "minHeight": "39px"
+            },
+            ".quick-control": {
+              "height": 47.6875,
+              "top": 168.3125,
+              "bottom": 216,
+              "minHeight": "auto"
+            },
+            ".controls-panel .toggle-row": {
+              "height": 38,
+              "top": 268,
+              "bottom": 306,
+              "minHeight": "38px"
+            },
+            ".controls-actions": {
+              "height": 42,
+              "top": 308,
+              "bottom": 350,
+              "minHeight": "auto"
+            },
+            ".session-toolbar": {
+              "height": 25,
+              "top": 361,
+              "bottom": 386,
+              "minHeight": "25px"
+            },
+            ".page-heading": {
+              "height": 48.296875,
+              "top": 62,
+              "bottom": 110.296875,
+              "minHeight": "45px"
+            },
+            "#main-content": {
+              "height": 328,
+              "top": 62,
+              "bottom": 390,
+              "minHeight": "auto"
+            }
+          }
+        },
+        "viewport": {
+          "width": 891,
+          "height": 400
+        },
+        "route": "controls",
+        "overflow": {
+          "page": 891,
+          "main": 777
+        },
+        "fixtureOnly": true
+      },
+      "errors": []
+    },
+    {
+      "name": "full-glass-final",
+      "path": "/Users/souravbanerjee/Documents/Codex/2026-11-14/new-chat/work/qa/rea-full-glass-final.png",
+      "qa": {
+        "passes": [
+          "MessagePort handshake",
+          "Projection geometry before video",
+          "CarPlay viewport fills the entire window",
+          "Viewport reported before videoReady",
+          "Idle state does not fake video",
+          "Connect command reaches native contract",
+          "Connecting does not claim active",
+          "Launcher never opens a fake video hole",
+          "Real native videoReady opens aperture",
+          "Aurora has a video aperture",
+          "Back restores glass controls",
+          "Glass sheet makes underlying controls inert",
+          "Glass sheet closes native touch aperture",
+          "Native Back dismisses glass sheet",
+          "Settings uses authoritative native response",
+          "Native Back on Home requests close",
+          "No horizontal page overflow",
+          "Quick reconnect/disconnect fit their glass panel"
+        ],
+        "failures": [],
+        "diagnostics": {
+          "ready": {
+            "visibility": "visible",
+            "bridge": true,
+            "modal": null,
+            "videoReady": true,
+            "messages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "visible": false,
+                "viewportWidth": 1280,
+                "viewportHeight": 800,
+                "devicePixelRatio": 1
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 800,
+                "visible": true,
+                "viewportWidth": 1280,
+                "viewportHeight": 800,
+                "devicePixelRatio": 1
+              }
+            ]
+          },
+          "layout": {
+            ".session-screen": {
+              "height": 420.203125,
+              "top": 235.796875,
+              "bottom": 656,
+              "minHeight": "270px"
+            },
+            ".controls-panel": {
+              "height": 418.203125,
+              "top": 236.796875,
+              "bottom": 655,
+              "minHeight": "auto"
+            },
+            ".controls-heading": {
+              "height": 44,
+              "top": 259.796875,
+              "bottom": 303.796875,
+              "minHeight": "44px"
+            },
+            ".quick-control": {
+              "height": 59.5,
+              "top": 360.296875,
+              "bottom": 419.796875,
+              "minHeight": "auto"
+            },
+            ".controls-panel .toggle-row": {
+              "height": 44,
+              "top": 524.796875,
+              "bottom": 568.796875,
+              "minHeight": "44px"
+            },
+            ".controls-actions": {
+              "height": 44,
+              "top": 588,
+              "bottom": 632,
+              "minHeight": "auto"
+            },
+            ".session-toolbar": {
+              "height": 44,
+              "top": 662,
+              "bottom": 706,
+              "minHeight": "38px"
+            },
+            ".page-heading": {
+              "height": 99.796875,
+              "top": 109,
+              "bottom": 208.796875,
+              "minHeight": "auto"
+            },
+            "#main-content": {
+              "height": 601,
+              "top": 109,
+              "bottom": 710,
+              "minHeight": "auto"
+            }
+          }
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "route": "controls",
+        "overflow": {
+          "page": 1280,
+          "main": 1076
+        },
+        "fixtureOnly": true
+      },
+      "errors": []
+    },
+    {
+      "name": "large-text-rtl",
+      "path": "/Users/souravbanerjee/Documents/Codex/2026-11-14/new-chat/work/qa/rea-large-text-rtl.png",
+      "qa": {
+        "passes": [
+          "MessagePort handshake",
+          "Projection geometry before video",
+          "CarPlay viewport fills the entire window",
+          "Viewport reported before videoReady",
+          "Idle state does not fake video",
+          "Connect command reaches native contract",
+          "Connecting does not claim active",
+          "Launcher never opens a fake video hole",
+          "Real native videoReady opens aperture",
+          "Aurora has a video aperture",
+          "Back restores glass controls",
+          "Glass sheet makes underlying controls inert",
+          "Glass sheet closes native touch aperture",
+          "Native Back dismisses glass sheet",
+          "Settings uses authoritative native response",
+          "Closing picture sheet restores adjusted picture",
+          "Native CarPlay navigation re-enters immersive mode",
+          "Native Back on Home requests close",
+          "No horizontal page overflow"
+        ],
+        "failures": [],
+        "diagnostics": {
+          "ready": {
+            "visibility": "visible",
+            "bridge": true,
+            "modal": null,
+            "videoReady": true,
+            "messages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "visible": false,
+                "viewportWidth": 891,
+                "viewportHeight": 400,
+                "devicePixelRatio": 1
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 891,
+                "height": 400,
+                "visible": true,
+                "viewportWidth": 891,
+                "viewportHeight": 400,
+                "devicePixelRatio": 1
+              }
+            ]
+          },
+          "layout": {
+            ".session-screen": null,
+            ".controls-panel": null,
+            ".controls-heading": null,
+            ".quick-control": null,
+            ".controls-panel .toggle-row": null,
+            ".controls-actions": null,
+            ".session-toolbar": null,
+            ".page-heading": {
+              "height": 61.875,
+              "top": 62,
+              "bottom": 123.875,
+              "minHeight": "45px"
+            },
+            "#main-content": {
+              "height": 328,
+              "top": 62,
+              "bottom": 390,
+              "minHeight": "auto"
+            }
+          }
+        },
+        "viewport": {
+          "width": 891,
+          "height": 400
+        },
+        "route": "settings",
+        "overflow": {
+          "page": 891,
+          "main": 777
+        },
+        "fixtureOnly": true
+      },
+      "errors": []
+    },
+    {
+      "name": "portrait-final",
+      "path": "/Users/souravbanerjee/Documents/Codex/2026-11-14/new-chat/work/qa/rea-portrait-final.png",
+      "qa": {
+        "passes": [
+          "MessagePort handshake",
+          "Projection geometry before video",
+          "CarPlay viewport fills the entire window",
+          "Viewport reported before videoReady",
+          "Idle state does not fake video",
+          "Connect command reaches native contract",
+          "Connecting does not claim active",
+          "Launcher never opens a fake video hole",
+          "Real native videoReady opens aperture",
+          "Aurora has a video aperture",
+          "Back restores glass controls",
+          "Glass sheet makes underlying controls inert",
+          "Glass sheet closes native touch aperture",
+          "Native Back dismisses glass sheet",
+          "Settings uses authoritative native response",
+          "Closing picture sheet restores adjusted picture",
+          "Native CarPlay navigation re-enters immersive mode",
+          "Native Back on Home requests close",
+          "No horizontal page overflow"
+        ],
+        "failures": [],
+        "diagnostics": {
+          "ready": {
+            "visibility": "visible",
+            "bridge": true,
+            "modal": null,
+            "videoReady": true,
+            "messages": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "visible": false,
+                "viewportWidth": 360,
+                "viewportHeight": 780,
+                "devicePixelRatio": 1
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "width": 360,
+                "height": 780,
+                "visible": true,
+                "viewportWidth": 360,
+                "viewportHeight": 780,
+                "devicePixelRatio": 1
+              }
+            ]
+          },
+          "layout": {
+            ".session-screen": null,
+            ".controls-panel": null,
+            ".controls-heading": null,
+            ".quick-control": null,
+            ".controls-panel .toggle-row": null,
+            ".controls-actions": null,
+            ".session-toolbar": null,
+            ".page-heading": null,
+            "#main-content": {
+              "height": 615,
+              "top": 78,
+              "bottom": 693,
+              "minHeight": "0px"
+            }
+          }
+        },
+        "viewport": {
+          "width": 360,
+          "height": 780
+        },
+        "route": "home",
+        "overflow": {
+          "page": 360,
+          "main": 326
+        },
+        "fixtureOnly": true
+      },
+      "errors": []
+    }
+  ]
+}

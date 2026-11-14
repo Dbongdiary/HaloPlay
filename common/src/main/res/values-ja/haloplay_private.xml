@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="haloplay_local_connection">接続はこの端末で処理されます。認証サーバーは使用しません。</string>
+</resources>
