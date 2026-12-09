@@ -56,11 +56,25 @@ class HaloPlayActivity : ComponentActivity() {
     }
 
     private fun consumeTrustedAutoConnect(intent: Intent) {
-        val trusted = intent.getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT) == PhoneBluetoothReceiver.launchToken
+        val trustedBt = intent.getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT) == PhoneBluetoothReceiver.launchToken
         intent.removeExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT)
-        if (trusted && DiPlayPreferences.connectOnPhoneBluetooth(this) && DiPlayPreferences.phoneAddress(this) != null) {
+        val trustedIgnition = intent.getStringExtra(PowerIgnitionReceiver.EXTRA_IGNITION_CONNECT) == PowerIgnitionReceiver.launchToken
+        intent.removeExtra(PowerIgnitionReceiver.EXTRA_IGNITION_CONNECT)
+        if (trustedBt && DiPlayPreferences.connectOnPhoneBluetooth(this) && DiPlayPreferences.phoneAddress(this) != null) {
             ui.post { facade.command("connect", JSONObject().put("transport", "wireless"), {}) }
+            return
         }
+        if (trustedIgnition) {
+            val wireless = DiPlayPreferences.autoConnectWireless(this)
+            if (!wireless || DiPlayPreferences.phoneAddress(this) != null) {
+                ui.post { facade.command("connect", JSONObject().put("transport", if (wireless) "wireless" else "usb"), {}) }
+            }
+        }
+    }
+
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        if (BikerKeyMapper.handleKeyEvent(this, event, CarPlayBackgroundSession.snapshot()?.controller)) return true
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onResume() { super.onResume(); if (::facade.isInitialized) facade.onResume() }

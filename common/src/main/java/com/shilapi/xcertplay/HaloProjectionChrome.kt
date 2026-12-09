@@ -25,6 +25,7 @@ internal class HaloProjectionChrome(
     private val handler = Handler(Looper.getMainLooper())
     private val root = FrameLayout(activity).apply { setBackgroundColor(Color.BLACK) }
     private val web = HaloWebView(activity)
+    private val rearCam = HaloRearCamOverlay(activity)
     private val facade = HaloNativeFacade(activity, web::emit)
     private var viewport: Rect? = null
     private var revision = 0
@@ -63,7 +64,9 @@ internal class HaloProjectionChrome(
         // No surface is created at a fictitious full-window size before JS measures the actual frame.
         nativeContent.visibility = View.INVISIBLE
         root.addView(nativeContent, FrameLayout.LayoutParams(1, 1, Gravity.TOP or Gravity.LEFT))
+        root.addView(rearCam.view, rearCam.layoutParams())
         root.addView(web, FrameLayout.LayoutParams(-1, -1))
+        rearCam.detectUsbCamera()
         root.addOnLayoutChangeListener { _, l, t, r, b, oldLeft, oldTop, oldRight, oldBottom ->
             if (oldRight - oldLeft > 0 && oldBottom - oldTop > 0 &&
                 (r - l != oldRight - oldLeft || b - t != oldBottom - oldTop)) {
@@ -76,6 +79,10 @@ internal class HaloProjectionChrome(
                 "home.open" -> { openHome(); reply(JSONObject().put("ok", true)) }
                 "settings.open" -> { showSettings(); reply(JSONObject().put("ok", true)) }
                 "picture.open" -> { showPictureControls(); reply(JSONObject().put("ok", true)) }
+                "rearcam.record" -> {
+                    rearCam.toggleRecord()
+                    reply(JSONObject().put("ok", true).put("result", JSONObject().put("state", facade.getState())))
+                }
                 "app.close" -> { reply(JSONObject().put("ok", true)); activity.finish() }
                 else -> facade.command(action, payload, reply)
             }
@@ -201,6 +208,7 @@ internal class HaloProjectionChrome(
         removeStateObserver?.invoke()
         removeStateObserver = null
         facade.onDestroy()
+        rearCam.onDestroy()
         web.closeBridge()
         root.removeView(web)
         web.destroy()

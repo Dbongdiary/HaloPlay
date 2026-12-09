@@ -11,12 +11,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.util.Base64
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,6 +30,8 @@ import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.setup.SetupGuide
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.UUID
 
 /**
@@ -49,7 +54,36 @@ internal class HaloNativeFacade(
     private var connectionLaunchInFlight = false
     private var permissionCompletion: ((Boolean) -> Unit)? = null
     private var permissionKind: String? = null
+    private var wallpaperCompletion: ((JSONObject) -> Unit)? = null
+    private var cachedWallpaperStamp: Long = -1L
+    private var cachedWallpaperDataUrl: String? = null
     private var removeSessionObserver: (() -> Unit)? = null
+    private var removeBikerObserver: (() -> Unit)? = null
+    private var removeRearCamObserver: (() -> Unit)? = null
+    private var removePackRadarObserver: (() -> Unit)? = null
+    private var removePackIntercomObserver: (() -> Unit)? = null
+    private val telemetryMonitor = RideTelemetryMonitor(activity)
+    private val packRadar = HaloPackRadarController(activity)
+    private val packIntercom = HaloPackIntercomController(activity)
+    private val wallpaperPickerLauncher = activity.registerForActivityResult(
+        ActivityResultContracts.GetContent(),
+    ) { uri ->
+        val completion = wallpaperCompletion
+        wallpaperCompletion = null
+        if (uri == null) {
+            completion?.invoke(error("CANCELLED", "No image was selected."))
+            return@registerForActivityResult
+        }
+        val saved = saveCustomWallpaper(uri)
+        if (saved) {
+            ui.edit().putString("wallpaper", "custom").apply()
+            val state = getState()
+            completion?.invoke(ok(obj("saved" to true, "state" to state)))
+            publish()
+        } else {
+            completion?.invoke(error("INVALID_IMAGE", "Could not read that image. Choose a JPEG, PNG or WebP photo."))
+        }
+    }
     private val permissionLauncher = activity.registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) {
@@ -74,11 +108,25 @@ internal class HaloNativeFacade(
     init {
         ui.registerOnSharedPreferenceChangeListener(uiListener)
         removeSessionObserver = HaloSessionState.observe { if (resumed && !destroyed) publish() }
+        removeBikerObserver = HaloBikerState.observe {
+            main.post {
+                if (resumed && !destroyed) {
+                    applyWindowPreferences()
+                    publish()
+                }
+            }
+        }
+        removeRearCamObserver = HaloRearCamState.observe { main.post { if (resumed && !destroyed) publish() } }
+        removePackRadarObserver = HaloPackRadarState.observe { main.post { if (resumed && !destroyed) publish() } }
+        removePackIntercomObserver = HaloPackIntercomState.observe { main.post { if (resumed && !destroyed) publish() } }
     }
 
     fun onResume() {
         resumed = true
         if (permissionCompletion == null) connectionLaunchInFlight = false
+        telemetryMonitor.start()
+        packRadar.sync()
+        packIntercom.sync()
         applyWindowPreferences()
         main.removeCallbacks(poll)
         main.post(poll)
@@ -96,17 +144,37 @@ internal class HaloNativeFacade(
         }
     }
 
-    fun onPause() { resumed = false; main.removeCallbacks(poll); CarPlayPicture.showOriginal(false) }
+    fun onPause() {
+        resumed = false
+        telemetryMonitor.stop()
+        packRadar.stop()
+        packIntercom.stop()
+        main.removeCallbacks(poll)
+        CarPlayPicture.showOriginal(false)
+    }
 
     fun onDestroy() {
         destroyed = true
         resumed = false
+        telemetryMonitor.stop()
+        packRadar.stop()
+        packIntercom.stop()
         main.removeCallbacksAndMessages(null)
         ui.unregisterOnSharedPreferenceChangeListener(uiListener)
         removeSessionObserver?.invoke()
         removeSessionObserver = null
+        removeBikerObserver?.invoke()
+        removeBikerObserver = null
+        removeRearCamObserver?.invoke()
+        removeRearCamObserver = null
+        removePackRadarObserver?.invoke()
+        removePackRadarObserver = null
+        removePackIntercomObserver?.invoke()
+        removePackIntercomObserver = null
         permissionCompletion = null
+        wallpaperCompletion = null
         permissionLauncher.unregister()
+        wallpaperPickerLauncher.unregister()
         CarPlayPicture.showOriginal(false)
     }
 
@@ -188,6 +256,90 @@ internal class HaloNativeFacade(
                     AirPlayPersistence.clearSafeAreaRect(activity, display.windowWidth, display.windowHeight)
                     markReconnect(); changed(once)
                 }
+                "wallpaper.pick" -> {
+                    if (wallpaperCompletion != null) fail("PICKER_OPEN", "Finish choosing an image first.")
+                    wallpaperCompletion = once
+                    try { wallpaperPickerLauncher.launch("image/*") }
+                    catch (_: Exception) {
+                        wallpaperCompletion = null
+                        fail("PICKER_UNAVAILABLE", "No photo picker is available on this Android device.")
+                    }
+                }
+                "wallpaper.clear" -> {
+                    clearCustomWallpaper()
+                    if (ui.getString("wallpaper", "aurora") == "custom") ui.edit().putString("wallpaper", "aurora").apply()
+                    changed(once)
+                }
+                "biker.rainLock" -> {
+                    HaloBikerState.setRainLock(boolean(payload.get("enabled")))
+                    changed(once)
+                }
+                "biker.zeroLean" -> {
+                    telemetryMonitor.zeroLeanAngle()
+                    changed(once)
+                }
+                "biker.setEmergencyContact" -> {
+                    val phone = text(payload, "phone", 24).trim()
+                    if (phone.isNotEmpty() && !phone.matches(Regex("[+0-9()\\s-]{3,24}"))) {
+                        fail("INVALID_PHONE", "Enter a valid phone number or leave it blank to clear.")
+                    }
+                    ui.edit().putString("emergencyContact", phone).apply()
+                    changed(once)
+                }
+                "biker.crashTest" -> {
+                    telemetryMonitor.startCrashCountdown(15)
+                    changed(once)
+                }
+                "biker.crashCancel" -> {
+                    telemetryMonitor.cancelCrashCountdown()
+                    changed(once)
+                }
+                "biker.crashSendNow" -> {
+                    telemetryMonitor.sendCrashAlertNow()
+                    changed(once)
+                }
+                "rearcam.toggle" -> {
+                    val want = if (payload.has("visible")) boolean(payload.get("visible")) else !HaloRearCamState.pipVisible
+                    val source = ui.getString("rearCamSource", "usb_uvc") ?: "usb_uvc"
+                    if (want && source != "wifi_stream" && !permissionGranted("camera")) {
+                        requestPermission("camera") { granted ->
+                            if (granted) { HaloRearCamState.setPipVisible(true); changed(once) }
+                            else once(error("CAMERA_REQUIRED", "Allow camera access to show the Rear-View PiP."))
+                        }
+                    } else {
+                        HaloRearCamState.setPipVisible(want)
+                        changed(once)
+                    }
+                }
+                "rearcam.record" -> {
+                    HaloRearCamState.setRecording(!HaloRearCamState.recording)
+                    changed(once)
+                }
+                "rearcam.setUrl" -> {
+                    val raw = text(payload, "url", 256).trim()
+                    if (raw.isNotEmpty() && !HaloRearCamState.isAllowedLocalStreamUrl(raw)) {
+                        fail("INVALID_STREAM_URL", "Use a local Wi-Fi camera address (e.g. http://10.5.5.9:8080/... or 192.168.x.x).")
+                    }
+                    ui.edit().putString("rearCamUrl", raw).apply()
+                    changed(once)
+                }
+                "pack.setCode" -> {
+                    val code = text(payload, "code", 12).trim().uppercase()
+                    if (!code.matches(Regex("[A-Z0-9_-]{2,12}"))) {
+                        fail("INVALID_PACK_CODE", "Use 2–12 letters or numbers for your group ride Pack Code.")
+                    }
+                    ui.edit().putString("packCode", code).apply()
+                    if (ui.getBoolean("packRadarEnabled", false)) { packRadar.stop(); packRadar.sync() }
+                    changed(once)
+                }
+                "pack.ptt" -> {
+                    HaloPackIntercomState.setPtt(boolean(payload.get("active")))
+                    changed(once)
+                }
+                "pack.mute" -> {
+                    HaloPackIntercomState.setMuted(boolean(payload.get("muted")))
+                    changed(once)
+                }
                 "getDiagnostics" -> once(ok(diagnostics()))
                 else -> once(error("UNKNOWN_ACTION", "This action is not available."))
             }
@@ -215,7 +367,7 @@ internal class HaloNativeFacade(
         val picture = obj("available" to pictureAvailable())
         CarPlayPicture.keys.forEach { picture.put(it, CarPlayPicture.value(picturePrefs, it)) }
         val permissions = JSONObject()
-        listOf("bluetooth", "microphone", "notifications", "location", "nearbyWifi").forEach {
+        listOf("bluetooth", "microphone", "notifications", "location", "nearbyWifi", "camera", "blePack").forEach {
             permissions.put(it, permissionGranted(it))
         }
         val progress = HaloSessionState.snapshot()
@@ -247,7 +399,7 @@ internal class HaloNativeFacade(
             "settings" to settings, "settingsSchema" to schema(),
             "onboarding" to obj("completed" to SetupGuide.seen(activity)),
             "capabilities" to obj("nativeReceiver" to true, "projectionHost" to (activity is CarPlayHostActivity), "siri" to active),
-            "picture" to picture, "safeArea" to safeArea(), "diagnostics" to diagnostics(),
+            "picture" to picture, "safeArea" to safeArea(), "customWallpaper" to customWallpaperState(), "biker" to HaloBikerState.snapshot(activity), "rearCam" to HaloRearCamState.snapshot(activity), "packRadar" to HaloPackRadarState.snapshot(activity), "packIntercom" to HaloPackIntercomState.snapshot(activity), "diagnostics" to diagnostics(),
             "about" to obj("attribution" to "HaloPlay includes DiPlay and xcertplay. Original copyright notices and GPL/AGPL source licenses are preserved.",
                 "privacy" to "The interface and receiver run locally. No account, analytics, update check or authentication server. Wi-Fi and Bluetooth are used to connect to your iPhone.",
                 "status" to "Personal experimental receiver. Compatibility depends on Android and iOS."),
@@ -341,6 +493,8 @@ internal class HaloNativeFacade(
         "notifications" -> if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.POST_NOTIFICATIONS) else emptyArray()
         "location" -> arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         "nearbyWifi" -> if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES) else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        "camera" -> arrayOf(Manifest.permission.CAMERA)
+        "blePack" -> if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADVERTISE) else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
         else -> throw IllegalArgumentException("Unsupported permission")
     }
 
@@ -456,9 +610,17 @@ internal class HaloNativeFacade(
         }
         select("theme", "Appearance", "interface", { AirPlayPersistence.loadAppAppearance(c).key },
             { AirPlayPersistence.saveAppAppearance(c, AppAppearance.fromKey(it as String)) }, options("dark" to "Dark", "light" to "Light", "auto" to "Automatic"))
+        select("accent", "Glass accent tint", "interface", { ui.getString("accent", "aurora") ?: "aurora" },
+            { ui.edit().putString("accent", it as String).apply() },
+            options("aurora" to "Aurora mint", "cobalt" to "Cobalt blue", "amber" to "Amber glow", "crimson" to "Night crimson", "emerald" to "Emerald"),
+            description = "Tints highlights, controls and active states across HaloPlay.")
         select("wallpaper", "HaloPlay background", "interface", { ui.getString("wallpaper", "aurora") ?: "aurora" },
-            { ui.edit().putString("wallpaper", it as String).apply() }, options("aurora" to "Aurora glass", "maverick" to "Maverick"),
+            { ui.edit().putString("wallpaper", it as String).apply() },
+            options("aurora" to "Aurora glass", "maverick" to "Maverick", "stealth" to "Stealth black (OLED)", "custom" to "Custom photo"),
             description = "Changes the HaloPlay surround only. Choose the iPhone's CarPlay wallpaper inside CarPlay Settings.")
+        toggle("floatingPill", "Floating quick-control pill", "interface", { ui.getBoolean("floatingPill", true) },
+            { ui.edit().putBoolean("floatingPill", it).apply() },
+            description = "Show a compact edge tab during full-screen CarPlay for brightness, day/night, Siri and nav volume.")
         toggle("lightGlass", "Lighter glass effects", "interface", { ui.getBoolean("lightGlass", false) },
             { ui.edit().putBoolean("lightGlass", it).apply() }, description = "Use simpler glass effects for a smoother interface.")
         toggle("keepAwake", "Keep screen awake", "interface", { ui.getBoolean("keepAwake", true) },
@@ -515,6 +677,53 @@ internal class HaloNativeFacade(
         toggle("hevc", "HEVC video (experimental)", "display", { AirPlayPersistence.loadHevcEnabled(c) }, { AirPlayPersistence.saveHevcEnabled(c, it) }, reconnect = true, advanced = true)
         toggle("directVideo", "Direct video output (experimental)", "display", { AirPlayPersistence.loadDirectVideoOutput(c) }, { AirPlayPersistence.saveDirectVideoOutput(c, it) }, reconnect = true, advanced = true, description = "May reduce latency. Picture adjustments are unavailable with a direct surface.")
         toggle("smoothVideo", "Smooth video timing", "display", { AirPlayPersistence.loadSmoothVideo(c) }, { AirPlayPersistence.saveSmoothVideo(c, it) }, reconnect = true, advanced = true)
+        toggle("gloveMode", "Glove mode", "biker", { ui.getBoolean("gloveMode", false) },
+            { ui.edit().putBoolean("gloveMode", it).apply() },
+            description = "Oversized, high-contrast touch targets designed for riding gloves.")
+        toggle("sunlightBoost", "Sunlight boost", "biker", { ui.getBoolean("sunlightBoost", false) },
+            { ui.edit().putBoolean("sunlightBoost", it).apply(); applyWindowPreferences() },
+            description = "Max screen brightness and high-contrast borders for direct sun.")
+        toggle("thermalGuard", "Thermal guard", "biker", { ui.getBoolean("thermalGuard", true) },
+            { ui.edit().putBoolean("thermalGuard", it).apply(); applyWindowPreferences() },
+            description = "Warns at 42 °C and automatically dims screen brightness at 46 °C to prevent overheating.")
+        toggle("telemetryHud", "Ride telemetry HUD strip", "biker", { ui.getBoolean("telemetryHud", true) },
+            { ui.edit().putBoolean("telemetryHud", it).apply() },
+            description = "Show live GPS speed, lean angle, battery and device temperature along the top edge.")
+        select("speedUnit", "Speed unit", "biker", { ui.getString("speedUnit", "kmh") ?: "kmh" },
+            { ui.edit().putString("speedUnit", it as String).apply() },
+            options("kmh" to "km/h", "mph" to "mph"))
+        select("handlebarProfile", "Handlebar & intercom controls", "biker", { ui.getString("handlebarProfile", "off") ?: "off" },
+            { ui.edit().putString("handlebarProfile", it as String).apply() },
+            options("off" to "Off", "wonderwheel" to "WonderWheel / D-Pad", "media_remote" to "Bluetooth handlebar remote", "intercom" to "Helmet intercom (Cardo / Sena)"),
+            description = "Map Bluetooth handlebar or helmet buttons to Siri, track skip, volume and day/night.")
+        toggle("ignitionAutoStart", "Auto-start on bike power", "biker", { ui.getBoolean("ignitionAutoStart", false) },
+            { ui.edit().putBoolean("ignitionAutoStart", it).apply() },
+            description = "Launch HaloPlay and connect when USB charger or ignition power turns on.")
+        toggle("ignitionAutoStop", "Auto-disconnect on power off", "biker", { ui.getBoolean("ignitionAutoStop", false) },
+            { ui.edit().putBoolean("ignitionAutoStop", it).apply() },
+            description = "Cleanly end CarPlay 10 seconds after bike power turns off.")
+        toggle("crashAlertEnabled", "Offline crash alert", "biker", { ui.getBoolean("crashAlertEnabled", false) },
+            { ui.edit().putBoolean("crashAlertEnabled", it).apply() },
+            description = "Detects high-G impact followed by no movement and shows a 15-second cancel countdown before alerting your emergency contact.")
+        select("rearCamSource", "Rear-view / dashcam source", "pack", { ui.getString("rearCamSource", "usb_uvc") ?: "usb_uvc" },
+            { ui.edit().putString("rearCamSource", it as String).apply() },
+            options("usb_uvc" to "USB-C UVC camera", "phone_rear" to "Phone rear camera", "wifi_stream" to "Wi-Fi action cam (GoPro / Insta360)"),
+            description = "Choose the camera feed shown in the Rear-View PiP overlay.")
+        toggle("rearCamMirror", "Mirror rear-view PiP", "pack", { ui.getBoolean("rearCamMirror", true) },
+            { ui.edit().putBoolean("rearCamMirror", it).apply() },
+            description = "Flip the preview horizontally like a rear-view mirror.")
+        toggle("packRadarEnabled", "Offline Pack Radar (BLE)", "pack", { ui.getBoolean("packRadarEnabled", false) },
+            { ui.edit().putBoolean("packRadarEnabled", it).apply(); packRadar.sync() },
+            description = "Broadcasts and scans local BLE beacons between HaloPlay bikes—no cell signal required.")
+        toggle("packIntercomEnabled", "Pack Mesh Intercom", "pack", { ui.getBoolean("packIntercomEnabled", false) },
+            { ui.edit().putBoolean("packIntercomEnabled", it).apply(); packIntercom.sync() },
+            description = "Local Wi-Fi group voice intercom among bikes in your pack. Works with any Bluetooth helmet headset.")
+        select("packIntercomMode", "Intercom mic mode", "pack", { ui.getString("packIntercomMode", "ptt") ?: "ptt" },
+            { ui.edit().putString("packIntercomMode", it as String).apply() },
+            options("ptt" to "Push-to-Talk (PTT)", "vox" to "Hands-free voice (VOX)", "open" to "Open mic"))
+        toggle("packIntercomBtSco", "Route intercom to Bluetooth helmet", "pack", { ui.getBoolean("packIntercomBtSco", true) },
+            { ui.edit().putBoolean("packIntercomBtSco", it).apply(); if (ui.getBoolean("packIntercomEnabled", false)) { packIntercom.stop(); packIntercom.sync() } },
+            description = "Use any paired Bluetooth helmet receiver (Cardo, Sena, generic BT) for pack audio and mic.")
         return list
     }
 
@@ -539,6 +748,20 @@ internal class HaloNativeFacade(
             }
             return
         }
+        if (key == "packRadarEnabled" && value == true && !permissionGranted("blePack")) {
+            requestPermission("blePack") { granted ->
+                if (granted) { definition.write(value); changed(reply) }
+                else reply(error("BLUETOOTH_PERMISSION_REQUIRED", "Bluetooth scan/advertise permission was not granted. Pack Radar remains off."))
+            }
+            return
+        }
+        if (key == "packIntercomEnabled" && value == true && !permissionGranted("microphone")) {
+            requestPermission("microphone") { granted ->
+                if (granted) { definition.write(value); changed(reply) }
+                else reply(error("MICROPHONE_REQUIRED", "Microphone permission was not granted. Pack Intercom remains off."))
+            }
+            return
+        }
         if (definition.read() != value) {
             definition.write(value)
             if (key in setOf("theme", "carPlayAppearance", "nightStart", "nightEnd"))
@@ -553,7 +776,7 @@ internal class HaloNativeFacade(
 
     private fun schema(): JSONArray {
         val definitions = definitions()
-        val groups = linkedMapOf("interface" to "HaloPlay", "connection" to "Connection", "display" to "Display", "audio" to "Audio")
+        val groups = linkedMapOf("interface" to "HaloPlay", "biker" to "Motorcycle & Ride", "pack" to "Pack Radar & Camera", "connection" to "Connection", "display" to "Display", "audio" to "Audio")
         return JSONArray().apply {
             groups.forEach { (id, title) ->
                 put(obj("id" to id, "title" to title, "description" to "", "items" to JSONArray().apply {
@@ -571,11 +794,72 @@ internal class HaloNativeFacade(
         }
     }
 
+    private fun customWallpaperFile(): File = File(activity.filesDir, "haloplay_custom_wallpaper.jpg")
+
+    private fun clearCustomWallpaper() {
+        runCatching { customWallpaperFile().delete() }
+        cachedWallpaperStamp = -1L
+        cachedWallpaperDataUrl = null
+    }
+
+    private fun saveCustomWallpaper(uri: Uri): Boolean = runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        activity.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return false
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
+        val maxDim = 960
+        var sample = 1
+        while (bounds.outWidth / sample > maxDim * 2 || bounds.outHeight / sample > maxDim * 2) sample *= 2
+        val decoded = activity.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+        } ?: return false
+        val scale = minOf(1f, maxDim.toFloat() / maxOf(decoded.width, decoded.height).toFloat())
+        val finalBitmap = if (scale < 1f) {
+            Bitmap.createScaledBitmap(decoded, maxOf(1, (decoded.width * scale).toInt()), maxOf(1, (decoded.height * scale).toInt()), true)
+                .also { if (it !== decoded) decoded.recycle() }
+        } else decoded
+        val out = ByteArrayOutputStream()
+        try {
+            if (!finalBitmap.compress(Bitmap.CompressFormat.JPEG, 76, out)) return false
+        } finally {
+            finalBitmap.recycle()
+        }
+        val bytes = out.toByteArray()
+        if (bytes.isEmpty() || bytes.size > 512 * 1024) return false
+        customWallpaperFile().writeBytes(bytes)
+        cachedWallpaperStamp = -1L
+        cachedWallpaperDataUrl = null
+        true
+    }.getOrDefault(false)
+
+    private fun customWallpaperState(): JSONObject {
+        val file = customWallpaperFile()
+        val exists = file.isFile && file.length() in 1..(512 * 1024)
+        val active = exists && ui.getString("wallpaper", "aurora") == "custom"
+        val dataUrl = if (active) {
+            val stamp = file.lastModified() xor file.length()
+            if (stamp != cachedWallpaperStamp || cachedWallpaperDataUrl == null) {
+                cachedWallpaperDataUrl = runCatching {
+                    "data:image/jpeg;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
+                }.getOrNull()
+                cachedWallpaperStamp = stamp
+            }
+            cachedWallpaperDataUrl
+        } else null
+        return obj("available" to exists, "active" to active, "dataUrl" to dataUrl)
+    }
+
     private fun applyWindowPreferences() {
         if (ui.getBoolean("keepAwake", true)) activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val thermalHot = ui.getBoolean("thermalGuard", true) && HaloBikerState.thermalState == "hot"
+        val sunlight = ui.getBoolean("sunlightBoost", false)
+        val targetBrightness = when {
+            thermalHot -> 0.55f
+            sunlight -> 1.0f
+            else -> ui.getInt("brightness", 85).coerceIn(10, 100) / 100f
+        }
         activity.window.attributes = activity.window.attributes.apply {
-            screenBrightness = ui.getInt("brightness", 85).coerceIn(10, 100) / 100f
+            screenBrightness = targetBrightness
         }
     }
 

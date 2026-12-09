@@ -24,6 +24,7 @@ internal class HaloWebView(context: Context) : WebView(context) {
     var onCommand: ((String, JSONObject, (JSONObject) -> Unit) -> Unit)? = null
     var onViewport: ((Rect?) -> Unit)? = null
     var touchAperture: Rect? = null
+    var interactiveRegions: List<Rect> = emptyList()
     private var passGesture = false
     private var port: WebMessagePort? = null
     private var closed = false
@@ -58,6 +59,7 @@ internal class HaloWebView(context: Context) : WebView(context) {
                 generation++
                 port?.close(); port = null
                 touchAperture = null
+                interactiveRegions = emptyList()
                 onViewport?.invoke(null)
             }
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
@@ -127,7 +129,7 @@ internal class HaloWebView(context: Context) : WebView(context) {
         closed = true
         generation++
         port?.close(); port = null
-        onCommand = null; onViewport = null; touchAperture = null
+        onCommand = null; onViewport = null; touchAperture = null; interactiveRegions = emptyList()
         stopLoading()
     }
 
@@ -143,6 +145,7 @@ internal class HaloWebView(context: Context) : WebView(context) {
         }
         if (action == "viewport") {
             val rect = viewport(payload)
+            interactiveRegions = if (rect != null) overlayRects(payload) else emptyList()
             onViewport?.invoke(rect)
             reply(JSONObject().put("ok", true).put("result", JSONObject()))
         } else {
@@ -165,8 +168,33 @@ internal class HaloWebView(context: Context) : WebView(context) {
             ((y + h) * height / vh).roundToInt().coerceAtMost(height))
     }
 
+    private fun overlayRects(payload: JSONObject): List<Rect> {
+        val array = payload.optJSONArray("overlayRects") ?: return emptyList()
+        val vw = payload.optDouble("viewportWidth", Double.NaN)
+        val vh = payload.optDouble("viewportHeight", Double.NaN)
+        if (!vw.isFinite() || !vh.isFinite() || vw !in 1.0..10000.0 || vh !in 1.0..10000.0 || width <= 0 || height <= 0) return emptyList()
+        val rects = ArrayList<Rect>(minOf(array.length(), 8))
+        for (i in 0 until minOf(array.length(), 8)) {
+            val item = array.optJSONObject(i) ?: continue
+            val x = item.optDouble("x", Double.NaN); val y = item.optDouble("y", Double.NaN)
+            val w = item.optDouble("width", Double.NaN); val h = item.optDouble("height", Double.NaN)
+            if (!x.isFinite() || !y.isFinite() || !w.isFinite() || !h.isFinite() || w < 1 || h < 1) continue
+            val left = (x * width / vw).roundToInt().coerceIn(0, width)
+            val top = (y * height / vh).roundToInt().coerceIn(0, height)
+            val right = ((x + w) * width / vw).roundToInt().coerceIn(left, width)
+            val bottom = ((y + h) * height / vh).roundToInt().coerceIn(top, height)
+            if (right > left && bottom > top) rects += Rect(left, top, right, bottom)
+        }
+        return rects
+    }
+
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_DOWN) passGesture = touchAperture?.contains(event.x.toInt(), event.y.toInt()) == true
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            val x = event.x.toInt(); val y = event.y.toInt()
+            passGesture = !HaloBikerState.rainLockActive &&
+                touchAperture?.contains(x, y) == true &&
+                interactiveRegions.none { it.contains(x, y) }
+        }
         val pass = passGesture
         if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) passGesture = false
         return if (pass) false else super.dispatchTouchEvent(event)

@@ -29,6 +29,10 @@ class HaloNativeFacadeTest {
         }
         CarPlayBackgroundSession.active = false
         HaloSessionState.reset()
+        HaloBikerState.reset()
+        HaloRearCamState.reset()
+        HaloPackRadarState.reset()
+        HaloPackIntercomState.reset()
         PendingReconnect.clear()
         facade = HaloNativeFacade(activity) {}
     }
@@ -37,6 +41,10 @@ class HaloNativeFacadeTest {
         facade.onDestroy(); controller.destroy()
         CarPlayBackgroundSession.active = false
         HaloSessionState.reset()
+        HaloBikerState.reset()
+        HaloRearCamState.reset()
+        HaloPackRadarState.reset()
+        HaloPackIntercomState.reset()
     }
 
     private fun call(action: String, vararg pairs: Pair<String, Any>): JSONObject {
@@ -137,5 +145,59 @@ class HaloNativeFacadeTest {
             }
         }
         assertEquals(settings.length(), keys.size)
+    }
+
+    @Test fun glassPersonalizationSettingsPersistAndValidateBounds() {
+        assertTrue(call("setSetting", "key" to "accent", "value" to "amber").getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "wallpaper", "value" to "stealth").getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "floatingPill", "value" to false).getBoolean("ok"))
+        assertFalse(call("setSetting", "key" to "accent", "value" to "neon_invalid").getBoolean("ok"))
+        assertFalse(call("setSetting", "key" to "wallpaper", "value" to "invalid_wp").getBoolean("ok"))
+        val state = facade.getState()
+        val settings = state.getJSONObject("settings")
+        assertEquals("amber", settings.getString("accent"))
+        assertEquals("stealth", settings.getString("wallpaper"))
+        assertFalse(settings.getBoolean("floatingPill"))
+        assertFalse(state.getJSONObject("customWallpaper").getBoolean("available"))
+        assertTrue(call("wallpaper.clear").getBoolean("ok"))
+    }
+
+    @Test fun bikerSettingsAndEmergencyContactMaskingWorkWithinCapabilityBoundary() {
+        assertTrue(call("setSetting", "key" to "gloveMode", "value" to true).getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "sunlightBoost", "value" to true).getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "handlebarProfile", "value" to "wonderwheel").getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "speedUnit", "value" to "mph").getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "ignitionAutoStart", "value" to true).getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "crashAlertEnabled", "value" to true).getBoolean("ok"))
+        assertFalse(call("setSetting", "key" to "handlebarProfile", "value" to "invalid_remote").getBoolean("ok"))
+
+        assertTrue(call("biker.rainLock", "enabled" to true).getBoolean("ok"))
+        assertTrue(HaloBikerState.rainLockActive)
+        assertTrue(call("biker.rainLock", "enabled" to false).getBoolean("ok"))
+        assertFalse(HaloBikerState.rainLockActive)
+
+        val secretPhone = "+1 555 867 5309"
+        assertTrue(call("biker.setEmergencyContact", "phone" to secretPhone).getBoolean("ok"))
+        val state = facade.getState()
+        assertFalse("Full emergency phone must not be exposed back to JS", state.toString().contains("867"))
+        assertTrue(state.getJSONObject("biker").getBoolean("emergencyContactSet"))
+        assertEquals("•••5309", state.getJSONObject("biker").getString("emergencyContactHint"))
+        assertFalse(call("biker.setEmergencyContact", "phone" to "not-a-phone!!!").getBoolean("ok"))
+    }
+
+    @Test fun packRadarIntercomAndRearCamCommandsValidateInputs() {
+        assertTrue(call("setSetting", "key" to "rearCamSource", "value" to "wifi_stream").getBoolean("ok"))
+        assertTrue(call("setSetting", "key" to "packIntercomMode", "value" to "vox").getBoolean("ok"))
+        assertTrue(call("rearcam.setUrl", "url" to "http://10.5.5.9:8080/live").getBoolean("ok"))
+        assertFalse(call("rearcam.setUrl", "url" to "https://public.example.com/feed").getBoolean("ok"))
+        assertTrue(call("pack.setCode", "code" to "alps26").getBoolean("ok"))
+        assertFalse(call("pack.setCode", "code" to "bad code!").getBoolean("ok"))
+        assertTrue(call("pack.ptt", "active" to true).getBoolean("ok"))
+        assertTrue(call("pack.mute", "muted" to true).getBoolean("ok"))
+        val state = facade.getState()
+        assertEquals("ALPS26", state.getJSONObject("packRadar").getString("packCode"))
+        assertTrue(state.getJSONObject("packIntercom").getBoolean("ptt"))
+        assertTrue(state.getJSONObject("packIntercom").getBoolean("muted"))
+        assertEquals("http://10.5.5.9:8080/live", state.getJSONObject("rearCam").getString("streamUrl"))
     }
 }
