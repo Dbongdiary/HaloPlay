@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "common/src/main/assets/ui"
+  "buildCommand": "mkdir -p web/preview && cp -R common/src/main/assets/ui/. web/preview/",
+  "outputDirectory": "web",
+  "headers": [
+    {
+      "source": "/latest.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=60" }
+      ]
+    }
+  ]
 }

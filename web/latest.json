@@ -1,0 +1,19 @@
+{
+  "app": "HaloPlay",
+  "version": "0.2.1-biker",
+  "channel": "preview",
+  "minAndroidSdk": 24,
+  "releaseDate": "2026-12-09",
+  "downloadUrl": "https://github.com/Dbongdiary/HaloPlay/releases",
+  "sha256": "Verify against SHA256SUMS in the release package",
+  "monetization": {
+    "mode": "free-preview",
+    "proCheckoutEnabled": false,
+    "plannedLicenseType": "offline-ed25519"
+  },
+  "highlights": [
+    "Custom Glass UI: 5 accent tints, Stealth OLED black, custom photo backgrounds, floating quick-control pill",
+    "Motorcycle Suite: Glove Mode, Rain Touch Lock, Sunlight Boost, Thermal Guard, Ignition Auto-Start, Offline Crash Alert",
+    "Group Ride & Camera: Offline BLE Pack Radar, Local Mesh Intercom for any Bluetooth helmet, Rear-View / Dashcam PiP"
+  ]
+}
